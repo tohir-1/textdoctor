@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boshqaruv paneli — TextDoctor</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+    }
+    .stat-card .label { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 4px; }
+    .stat-card .value { font-size: 1.75rem; font-weight: 700; }
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
+    }
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: var(--space-5);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: all var(--transition);
+      text-align: center;
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+    .quick-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .quick-btn .icon { font-size: 1.75rem; }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">🩺</span><span>TextDoctor</span></a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Asosiy</div>
+          <a href="dashboard.html" class="sidebar-link active">📊 Boshqaruv</a>
+          <a href="checker.html" class="sidebar-link">✏️ Tekshiruv</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">AI vositalar</div>
+          <a href="rewriter.html" class="sidebar-link">✨ Qayta yozish</a>
+          <a href="translator.html" class="sidebar-link">🌐 Tarjima</a>
+          <a href="summarizer.html" class="sidebar-link">📋 Qisqartirish</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Boshqa</div>
+          <a href="document.html" class="sidebar-link">📄 Hujjatlar</a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="main-content">
+            <header class="app-header">
+        <div class="flex items-center gap-3">
+          <button class="btn btn-ghost btn-icon" id="sidebarToggle" aria-label="Menu">☰</button>
+          <h1 style="font-size:1.125rem">📊 Boshqaruv paneli</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="theme-toggle" id="themeToggle" aria-label="Theme">🌓</button>
+          <a href="../index.html" class="btn btn-ghost btn-sm">Bosh sahifa</a>
+        </div>
+      </header>
+
+      <div class="app-body">
+        <h2 style="margin-bottom:var(--space-6)" id="greeting">Xush kelibsiz!</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="label">Tekshirilgan so‘zlar</div>
+            <div class="value" id="statWords">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Tuzatishlar</div>
+            <div class="value" id="statCorrections">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Hujjatlar</div>
+            <div class="value" id="statDocs">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">AI so‘rovlar</div>
+            <div class="value" id="statAi">0</div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:var(--space-4)">Tezkor harakatlar</h3>
+        <div class="quick-actions">
+          <a href="checker.html" class="quick-btn"><span class="icon">✏️</span>Matn tekshirish</a>
+          <a href="rewriter.html" class="quick-btn"><span class="icon">✨</span>Qayta yozish</a>
+          <a href="translator.html" class="quick-btn"><span class="icon">🌐</span>Tarjima</a>
+          <a href="summarizer.html" class="quick-btn"><span class="icon">📋</span>Qisqartirish</a>
+          <a href="document.html" class="quick-btn"><span class="icon">📄</span>Hujjat yuklash</a>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:var(--space-3)">So‘nggi faoliyat</h3>
+          <p class="text-muted" id="emptyState">Hali hech narsa yo‘q. Birinchi matningizni tekshiring!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module">
+    import { initTheme, toggleTheme } from '../js/core/theme.js';
+    import { initI18n } from '../js/core/i18n.js';
+    import { getUser, logout } from '../js/core/auth.js';
+
+    initTheme();
+    initI18n();
+
+    (async () => {
+      const user = await getUser();
+      if (user) {
+        const name = user.user_metadata?.full_name || user.full_name || user.email || 'Foydalanuvchi';
+        document.getElementById('greeting').textContent = `Xush kelibsiz, ${name}!`;
+      }
+    })();
+
+    document.getElementById('themeToggle').addEventListener('click', () => toggleTheme());
+    document.getElementById('logoutBtn').addEventListener('click', () => logout());
+    document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hujjatlar — TextDoctor</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/editor.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-12);
+      text-align: center;
+      transition: all var(--transition);
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--primary);
+      background: rgba(108, 92, 231, 0.06);
+    }
+    .upload-zone .icon { font-size: 3rem; margin-bottom: var(--space-4); opacity: 0.6; }
+    .file-info {
+      margin-top: var(--space-6);
+      padding: var(--space-4);
+      background: var(--surface-2);
+      border-radius: var(--radius);
+      display: none;
+    }
+    .file-info.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">🩺</span><span>TextDoctor</span></a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Asosiy</div>
+          <a href="dashboard.html" class="sidebar-link">📊 Boshqaruv</a>
+          <a href="checker.html" class="sidebar-link">✏️ Tekshiruv</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">AI vositalar</div>
+          <a href="rewriter.html" class="sidebar-link">✨ Qayta yozish</a>
+          <a href="translator.html" class="sidebar-link">🌐 Tarjima</a>
+          <a href="summarizer.html" class="sidebar-link">📋 Qisqartirish</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Boshqa</div>
+          <a href="document.html" class="sidebar-link active">📄 Hujjatlar</a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="main-content">
+            <header class="app-header">
+        <div class="flex items-center gap-3">
+          <button class="btn btn-ghost btn-icon" id="sidebarToggle" aria-label="Menu">☰</button>
+          <h1 style="font-size:1.125rem">📄 Hujjat yuklash</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="theme-toggle" id="themeToggle" aria-label="Theme">🌓</button>
+          <a href="../index.html" class="btn btn-ghost btn-sm">Bosh sahifa</a>
+        </div>
+      </header>
+
+      <div class="app-body">
+        <div class="upload-zone" id="uploadZone">
+          <div class="icon">📄</div>
+          <h3 style="margin-bottom:8px">Faylni bu yerga tashlang</h3>
+          <p class="text-muted" style="margin-bottom:var(--space-4)">yoki tanlash uchun bosing</p>
+          <p class="text-muted" style="font-size:0.8125rem">TXT, PDF, DOCX — max 5 MB</p>
+          <input type="file" id="fileInput" accept=".txt,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+        </div>
+
+        <div class="file-info" id="fileInfo">
+          <div class="flex justify-between items-center" style="margin-bottom:var(--space-3)">
+            <div>
+              <strong id="fileName">—</strong>
+              <span class="text-muted" style="margin-left:8px;font-size:0.8125rem" id="fileSize"></span>
+            </div>
+            <button class="btn btn-sm btn-ghost" id="btnRemoveFile">✕</button>
+          </div>
+          <textarea class="form-textarea" id="extractedText" rows="12" placeholder="Chiqarilgan matn..."></textarea>
+          <div class="flex gap-3" style="margin-top:var(--space-4)">
+            <button class="btn btn-primary" id="btnCheckExtracted">Tekshirishga o‘tish</button>
+            <button class="btn btn-secondary" id="btnCopyExtracted">Nusxa olish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module">
+    import { initTheme, toggleTheme } from '../js/core/theme.js';
+    import { initI18n } from '../js/core/i18n.js';
+    import { showToast, copyToClipboard } from '../js/core/app.js';
+    import { extractTextFromFile } from '../js/services/document-service.js';
+
+    initTheme();
+    initI18n();
+
+    const zone = document.getElementById('uploadZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileInfo = document.getElementById('fileInfo');
+    const extractedText = document.getElementById('extractedText');
+
+    document.getElementById('themeToggle').addEventListener('click', () => toggleTheme());
+    document.getElementById('sidebarToggle')?.addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+
+    zone.addEventListener('click', () => fileInput.click());
+    zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      zone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) handleFile(fileInput.files[0]);
+    });
+
+    async function handleFile(file) {
+      const maxMB = 5;
+      if (file.size > maxMB * 1024 * 1024) {
+        showToast(`Fayl juda katta (max ${maxMB} MB)`, 'error');
+        return;
+      }
+      const allowed = ['.txt', '.pdf', '.docx'];
+      const ext = '.' + file.name.split('.').pop().toLowerCase();
+      if (!allowed.includes(ext)) {
+        showToast('Faqat TXT, PDF, DOCX qo‘llab-quvvatlanadi', 'error');
+        return;
+      }
+
+      document.getElementById('fileName').textContent = file.name;
+      document.getElementById('fileSize').textContent = (file.size / 1024).toFixed(1) + ' KB';
+      fileInfo.classList.add('show');
+      extractedText.value = 'Matn chiqarilmoqda...';
+
+      try {
+        const text = await extractTextFromFile(file);
+        extractedText.value = text || '(Matn topilmadi)';
+        showToast('Matn chiqarildi', 'success');
+      } catch (err) {
+        extractedText.value = '';
+        showToast(err.message || 'Faylni o‘qishda xato', 'error');
+      }
+    }
+
+    document.getElementById('btnRemoveFile').addEventListener('click', () => {
+      fileInput.value = '';
+      fileInfo.classList.remove('show');
+      extractedText.value = '';
+    });
+
+    document.getElementById('btnCopyExtracted').addEventListener('click', () => {
+      if (extractedText.value) copyToClipboard(extractedText.value);
+    });
+
+    document.getElementById('btnCheckExtracted').addEventListener('click', () => {
+      const text = extractedText.value.trim();
+      if (!text) { showToast('Avval matn chiqaring', 'warning'); return; }
+      sessionStorage.setItem('td_pending_text', text);
+      window.location.href = 'checker.html';
+    });
+  </script>
+</body>
+</html>

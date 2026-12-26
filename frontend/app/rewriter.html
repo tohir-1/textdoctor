@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qayta yozish — TextDoctor</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/editor.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">🩺</span><span>TextDoctor</span></a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Asosiy</div>
+          <a href="dashboard.html" class="sidebar-link">📊 Boshqaruv</a>
+          <a href="checker.html" class="sidebar-link">✏️ Tekshiruv</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">AI vositalar</div>
+          <a href="rewriter.html" class="sidebar-link active">✨ Qayta yozish</a>
+          <a href="translator.html" class="sidebar-link">🌐 Tarjima</a>
+          <a href="summarizer.html" class="sidebar-link">📋 Qisqartirish</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Boshqa</div>
+          <a href="document.html" class="sidebar-link">📄 Hujjatlar</a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="main-content">
+            <header class="app-header">
+        <div class="flex items-center gap-3">
+          <button class="btn btn-ghost btn-icon" id="sidebarToggle" aria-label="Menu">☰</button>
+          <h1 style="font-size:1.125rem">✨ AI Qayta yozish</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="theme-toggle" id="themeToggle" aria-label="Theme">🌓</button>
+          <a href="../index.html" class="btn btn-ghost btn-sm">Bosh sahifa</a>
+        </div>
+      </header>
+
+      <div class="app-body">
+        <div class="editor-layout">
+          <div class="editor-panel">
+            <div class="editor-toolbar">
+              <div class="toolbar-group">
+                <select class="lang-select" id="styleSelect">
+                  <option value="clear">Aniqroq</option>
+                  <option value="professional">Professional</option>
+                  <option value="simple">Sodda</option>
+                  <option value="expand">Kengaytirish</option>
+                  <option value="shorten">Qisqartirish</option>
+                  <option value="fluent">Ravon</option>
+                </select>
+              </div>
+              <div class="toolbar-group">
+                <button class="btn btn-ghost btn-sm" id="btnClear">🗑</button>
+                <button class="btn btn-primary btn-sm" id="btnRewrite">Qayta yozish</button>
+              </div>
+            </div>
+            <textarea class="editor-textarea" id="textInput" placeholder="Qayta yozilishi kerak bo‘lgan matnni kiriting..."></textarea>
+            <div class="editor-stats">
+              <span><strong id="wordCount">0</strong> so‘z</span>
+              <span><strong id="charCount">0</strong> belgi</span>
+            </div>
+          </div>
+
+          <div class="results-panel">
+            <div class="results-header">
+              <span class="font-semibold">Natija</span>
+              <button class="btn btn-sm btn-outline" id="btnCopyResult" disabled>Nusxa</button>
+            </div>
+            <div class="results-list" id="resultBox" style="padding:var(--space-5);white-space:pre-wrap;line-height:1.7;font-size:0.9375rem">
+              <div class="empty-results">
+                <div class="icon">✨</div>
+                <p>Matnni yozing va «Qayta yozish» tugmasini bosing</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module">
+    import { initTheme, toggleTheme } from '../js/core/theme.js';
+    import { initI18n } from '../js/core/i18n.js';
+    import { showToast, copyToClipboard, debounce } from '../js/core/app.js';
+    import { countWords } from '../js/utils/text-utils.js';
+    import { rewriteText } from '../js/services/ai-service.js';
+
+    initTheme();
+    initI18n();
+
+    const textInput = document.getElementById('textInput');
+    const resultBox = document.getElementById('resultBox');
+    let lastResult = '';
+
+    textInput.addEventListener('input', debounce(() => {
+      document.getElementById('wordCount').textContent = countWords(textInput.value);
+      document.getElementById('charCount').textContent = textInput.value.length;
+    }, 200));
+
+    document.getElementById('themeToggle').addEventListener('click', () => toggleTheme());
+    document.getElementById('sidebarToggle')?.addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+
+    document.getElementById('btnClear').addEventListener('click', () => {
+      textInput.value = '';
+      resultBox.innerHTML = '<div class="empty-results"><div class="icon">✨</div><p>Matnni yozing va «Qayta yozish» tugmasini bosing</p></div>';
+      lastResult = '';
+      document.getElementById('btnCopyResult').disabled = true;
+      document.getElementById('wordCount').textContent = '0';
+      document.getElementById('charCount').textContent = '0';
+    });
+
+    document.getElementById('btnCopyResult').addEventListener('click', () => {
+      if (lastResult) copyToClipboard(lastResult);
+    });
+
+    document.getElementById('btnRewrite').addEventListener('click', async () => {
+      const text = textInput.value.trim();
+      if (!text) { showToast('Matn kiriting', 'warning'); return; }
+      const style = document.getElementById('styleSelect').value;
+      const btn = document.getElementById('btnRewrite');
+      btn.disabled = true;
+      btn.textContent = 'Yozilmoqda...';
+      resultBox.innerHTML = '<div class="empty-results"><div class="skeleton" style="width:90%;height:20px;margin-bottom:8px"></div><div class="skeleton" style="width:70%;height:20px"></div></div>';
+
+      try {
+        lastResult = await rewriteText(text, style);
+        resultBox.textContent = lastResult;
+        document.getElementById('btnCopyResult').disabled = false;
+        showToast('Tayyor!', 'success');
+      } catch (err) {
+        showToast(err.message || 'Xato yuz berdi', 'error');
+        resultBox.innerHTML = '<div class="empty-results"><p>Xato. Qayta urinib ko‘ring.</p></div>';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Qayta yozish';
+      }
+    });
+  </script>
+</body>
+</html>

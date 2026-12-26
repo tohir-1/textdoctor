@@ -1,0 +1,117 @@
+{
+  "nav": {
+    "features": "Features",
+    "how": "How it works",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "login": "Log in",
+    "register": "Sign up",
+    "dashboard": "Dashboard",
+    "logout": "Log out"
+  },
+  "hero": {
+    "badge": "AI-powered text perfection",
+    "title": "Write Better. Write Correctly.",
+    "subtitle": "Check spelling, grammar, punctuation and style in Uzbek (Latin & Cyrillic), English and Russian. Rewrite, translate and summarize with AI.",
+    "cta_check": "Check My Text",
+    "cta_try": "Try TextDoctor",
+    "cta_features": "Explore Features"
+  },
+  "demo": {
+    "original": "Original text",
+    "corrected": "Corrected text"
+  },
+  "features": {
+    "title": "Powerful features",
+    "subtitle": "A complete toolkit for everyday writing tasks",
+    "spell": "Spell checking",
+    "spell_desc": "Accurate spelling detection for Uzbek Latin & Cyrillic, English and Russian.",
+    "grammar": "Grammar",
+    "grammar_desc": "Fix sentence structure, agreement, verb forms and style issues.",
+    "rewrite": "AI rewriting",
+    "rewrite_desc": "Make your text clearer, more professional or simpler.",
+    "translate": "Translation",
+    "translate_desc": "High-quality translation between Uzbek, English and Russian.",
+    "summarize": "Summarization",
+    "summarize_desc": "Turn long texts into short, detailed or bullet-point summaries.",
+    "docs": "Documents",
+    "docs_desc": "Extract and check text from TXT, PDF and DOCX files."
+  },
+  "how": {
+    "title": "How it works",
+    "step1": "Type or upload",
+    "step1_desc": "Paste text or upload a TXT, PDF or DOCX file.",
+    "step2": "AI analyzes",
+    "step2_desc": "Spelling, grammar, punctuation and style are checked.",
+    "step3": "Apply corrections",
+    "step3_desc": "Review suggestions and apply the ones you need.",
+    "step4": "Save the result",
+    "step4_desc": "Copy or download the corrected text."
+  },
+  "cta": {
+    "title": "Ready to improve your writing?",
+    "subtitle": "Sign up for free and start checking your text right away.",
+    "button": "Get started"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "q1": "Which languages does TextDoctor support?",
+    "a1": "Uzbek (Latin and Cyrillic), English and Russian. The interface is available in the same languages.",
+    "q2": "How does the AI work?",
+    "a2": "Text is processed securely on the server side. Details are explained in the privacy policy.",
+    "q3": "Is it free?",
+    "a3": "Core features are available with free limits. Premium plans may be added in the future.",
+    "q4": "Are my documents safe?",
+    "a4": "Files are stored in private storage with RLS protection and temporary files are deleted."
+  },
+  "footer": {
+    "tagline": "Your Text. Perfected by AI.",
+    "product": "Product",
+    "company": "Company",
+    "legal": "Legal",
+    "rights": "All rights reserved."
+  },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "copy": "Copy",
+    "download": "Download",
+    "upload": "Upload",
+    "clear": "Clear",
+    "apply": "Apply",
+    "ignore": "Ignore",
+    "undo": "Undo",
+    "redo": "Redo",
+    "search": "Search",
+    "settings": "Settings",
+    "profile": "Profile",
+    "logout": "Log out",
+    "words": "words",
+    "characters": "characters",
+    "sentences": "sentences",
+    "paragraphs": "paragraphs"
+  },
+  "auth": {
+    "login": "Log in",
+    "register": "Sign up",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm password",
+    "full_name": "Full name",
+    "forgot": "Forgot password?",
+    "no_account": "Don't have an account?",
+    "have_account": "Already have an account?",
+    "terms": "I accept the Terms of Service"
+  },
+  "dashboard": {
+    "welcome": "Welcome, {{name}}!",
+    "quick_check": "Quick check",
+    "total_words": "Words checked",
+    "total_corrections": "Corrections",
+    "recent": "Recent activity",
+    "empty": "Nothing here yet. Check your first text!"
+  }
+}

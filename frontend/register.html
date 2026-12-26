@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ro‘yxatdan o‘tish — TextDoctor</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: var(--space-6);
+      font-weight: 800;
+      font-size: 1.5rem;
+    }
+    .auth-logo .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-title { text-align: center; font-size: 1.5rem; margin-bottom: var(--space-2); }
+    .auth-sub { text-align: center; color: var(--text-muted); font-size: 0.9375rem; margin-bottom: var(--space-6); }
+    .auth-footer { text-align: center; margin-top: var(--space-6); font-size: 0.875rem; color: var(--text-muted); }
+    .auth-footer a { color: var(--primary); font-weight: 600; }
+    .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: var(--space-4); font-size: 0.875rem; }
+    .checkbox-row input { margin-top: 3px; }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <a href="index.html" class="auth-logo">
+        <span class="logo-icon">🩺</span>
+        TextDoctor
+      </a>
+      <h1 class="auth-title" data-i18n="auth.register">Ro‘yxatdan o‘tish</h1>
+      <p class="auth-sub">Yangi hisob yarating</p>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth.full_name">To‘liq ism</label>
+          <input type="text" class="form-input" id="fullName" required autocomplete="name" placeholder="Ism Familiya" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth.email">Elektron pochta</label>
+          <input type="email" class="form-input" id="email" required autocomplete="email" placeholder="email@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth.password">Parol</label>
+          <input type="password" class="form-input" id="password" required minlength="8" autocomplete="new-password" placeholder="Kamida 8 belgi" />
+          <div class="form-hint">Kamida 8 belgi, harf va raqam tavsiya etiladi</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth.confirm_password">Parolni tasdiqlang</label>
+          <input type="password" class="form-input" id="confirmPassword" required minlength="8" autocomplete="new-password" />
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="terms" required />
+          <label for="terms"><span data-i18n="auth.terms">Foydalanish shartlarini qabul qilaman</span> (<a href="terms.html" target="_blank">Terms</a>)</label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="registerBtn">
+          <span data-i18n="auth.register">Ro‘yxatdan o‘tish</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <span data-i18n="auth.have_account">Allaqachon hisobingiz bormi?</span>
+        <a href="login.html" data-i18n="auth.login">Kirish</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module">
+    import { initTheme } from 'js/core/theme.js';
+    import { initI18n } from 'js/core/i18n.js';
+    import { showToast } from 'js/core/app.js';
+    import { register } from 'js/core/auth.js';
+
+    initTheme();
+    initI18n();
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirmPassword').value;
+
+      if (password !== confirm) {
+        showToast('Parollar mos kelmadi', 'error');
+        return;
+      }
+      if (password.length < 8) {
+        showToast('Parol kamida 8 belgidan iborat bo‘lishi kerak', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('registerBtn');
+      btn.disabled = true;
+      btn.textContent = '...';
+
+      try {
+        await register(email, password, fullName);
+        showToast('Ro‘yxatdan o‘tish muvaffaqiyatli! Emailni tasdiqlang.', 'success');
+        setTimeout(() => { window.location.href = '/login.html'; }, 1500);
+      } catch (err) {
+        showToast(err.message || 'Ro‘yxatdan o‘tishda xato', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Ro‘yxatdan o‘tish';
+      }
+    });
+  </script>
+</body>
+</html>

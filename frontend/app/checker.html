@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matn tekshiruvi — TextDoctor</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/editor.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">🩺</span><span>TextDoctor</span></a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Asosiy</div>
+          <a href="dashboard.html" class="sidebar-link">📊 Boshqaruv</a>
+          <a href="checker.html" class="sidebar-link active">✏️ Tekshiruv</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">AI vositalar</div>
+          <a href="rewriter.html" class="sidebar-link">✨ Qayta yozish</a>
+          <a href="translator.html" class="sidebar-link">🌐 Tarjima</a>
+          <a href="summarizer.html" class="sidebar-link">📋 Qisqartirish</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Boshqa</div>
+          <a href="document.html" class="sidebar-link">📄 Hujjatlar</a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="main-content">
+            <header class="app-header">
+        <div class="flex items-center gap-3">
+          <button class="btn btn-ghost btn-icon" id="sidebarToggle" aria-label="Menu">☰</button>
+          <h1 style="font-size:1.125rem">✏️ Matn tekshiruvi</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="theme-toggle" id="themeToggle" aria-label="Theme">🌓</button>
+          <a href="../index.html" class="btn btn-ghost btn-sm">Bosh sahifa</a>
+        </div>
+      </header>
+
+      <div class="app-body">
+        <div class="editor-layout">
+          <!-- Input -->
+          <div class="editor-panel">
+            <div class="editor-toolbar">
+              <div class="toolbar-group">
+                <select class="lang-select" id="langSelect">
+                  <option value="uz-Latn">Oʻzbek (Lotin)</option>
+                  <option value="uz-Cyrl">Ўзбек (Кирилл)</option>
+                  <option value="en">English</option>
+                  <option value="ru">Русский</option>
+                </select>
+              </div>
+              <div class="toolbar-group">
+                <button class="btn btn-ghost btn-sm" id="btnClear" title="Tozalash">🗑</button>
+                <button class="btn btn-ghost btn-sm" id="btnCopy" title="Nusxa">📋</button>
+                <button class="btn btn-primary btn-sm" id="btnCheck">Tekshirish</button>
+              </div>
+            </div>
+            <textarea class="editor-textarea" id="textInput" placeholder="Matningizni shu yerga yozing yoki joylashtiring..."></textarea>
+            <div class="editor-stats">
+              <span><strong id="wordCount">0</strong> so‘z</span>
+              <span><strong id="charCount">0</strong> belgi</span>
+              <span><strong id="sentCount">0</strong> gap</span>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="results-panel">
+            <div class="results-header">
+              <span class="font-semibold">Natijalar</span>
+              <div class="flex gap-2">
+                <button class="btn btn-sm btn-outline" id="btnApplyAll" disabled>Hammasi</button>
+              </div>
+            </div>
+            <div class="results-list" id="resultsList">
+              <div class="empty-results">
+                <div class="icon">🩺</div>
+                <p>Matnni yozing va «Tekshirish» tugmasini bosing</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module">
+    import { initTheme, toggleTheme } from '../js/core/theme.js';
+    import { initI18n } from '../js/core/i18n.js';
+    import { showToast, copyToClipboard, debounce } from '../js/core/app.js';
+    import { checkText } from '../js/services/checker-service.js';
+    import { countWords, countSentences } from '../js/utils/text-utils.js';
+
+    initTheme();
+    initI18n();
+
+    // Load text from document upload if present
+    const pending = sessionStorage.getItem('td_pending_text');
+    if (pending) {
+      document.getElementById('textInput').value = pending;
+      sessionStorage.removeItem('td_pending_text');
+      document.getElementById('wordCount').textContent = pending.trim().split(/\s+/).filter(Boolean).length;
+      document.getElementById('charCount').textContent = pending.length;
+    }
+
+    const textInput = document.getElementById('textInput');
+    const resultsList = document.getElementById('resultsList');
+    const wordCount = document.getElementById('wordCount');
+    const charCount = document.getElementById('charCount');
+    const sentCount = document.getElementById('sentCount');
+    let currentCorrections = [];
+    let originalText = '';
+
+    function updateStats() {
+      const text = textInput.value;
+      wordCount.textContent = countWords(text);
+      charCount.textContent = text.length;
+      sentCount.textContent = countSentences(text);
+    }
+
+    textInput.addEventListener('input', debounce(updateStats, 200));
+
+    document.getElementById('btnClear').addEventListener('click', () => {
+      textInput.value = '';
+      resultsList.innerHTML = '<div class="empty-results"><div class="icon">🩺</div><p>Matnni yozing va «Tekshirish» tugmasini bosing</p></div>';
+      currentCorrections = [];
+      updateStats();
+      document.getElementById('btnApplyAll').disabled = true;
+    });
+
+    document.getElementById('btnCopy').addEventListener('click', () => {
+      if (textInput.value) copyToClipboard(textInput.value);
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => toggleTheme());
+
+    document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+
+    document.getElementById('btnCheck').addEventListener('click', async () => {
+      const text = textInput.value.trim();
+      if (!text) {
+        showToast('Matn kiriting', 'warning');
+        return;
+      }
+      originalText = text;
+      const lang = document.getElementById('langSelect').value;
+      const btn = document.getElementById('btnCheck');
+      btn.disabled = true;
+      btn.textContent = 'Tekshirilmoqda...';
+      resultsList.innerHTML = '<div class="empty-results"><div class="skeleton" style="width:80%;height:60px;margin-bottom:8px"></div><div class="skeleton" style="width:60%;height:60px"></div></div>';
+
+      try {
+        const result = await checkText(text, lang);
+        currentCorrections = result.corrections || [];
+        renderCorrections(currentCorrections);
+        document.getElementById('btnApplyAll').disabled = currentCorrections.length === 0;
+        if (currentCorrections.length === 0) {
+          showToast('Xato topilmadi! Matn yaxshi ko‘rinadi.', 'success');
+        } else {
+          showToast(`${currentCorrections.length} ta taklif topildi`, 'info');
+        }
+      } catch (err) {
+        showToast(err.message || 'Tekshirishda xato', 'error');
+        resultsList.innerHTML = '<div class="empty-results"><p>Xato yuz berdi. Qayta urinib ko‘ring.</p></div>';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tekshirish';
+      }
+    });
+
+    function renderCorrections(corrections) {
+      if (!corrections.length) {
+        resultsList.innerHTML = '<div class="empty-results"><div class="icon">✅</div><p>Xato topilmadi</p></div>';
+        return;
+      }
+      resultsList.innerHTML = corrections.map((c, i) => `
+        <div class="correction-card ${c.category}" data-idx="${i}">
+          <div class="corr-original">${escapeHtml(c.original)}</div>
+          <div class="corr-suggestion">→ ${escapeHtml(c.suggestion)}</div>
+          <div class="corr-meta">
+            <span class="badge badge-${c.category === 'spelling' ? 'error' : c.category === 'grammar' ? 'warning' : 'primary'}">${c.category}</span>
+            ${c.confidence ? `<span class="text-muted" style="font-size:0.75rem">${Math.round(c.confidence * 100)}%</span>` : ''}
+          </div>
+          ${c.explanation ? `<div class="corr-explanation">${escapeHtml(c.explanation)}</div>` : ''}
+          <div class="corr-actions">
+            <button class="btn btn-sm btn-primary btn-apply" data-idx="${i}">Qo‘llash</button>
+            <button class="btn btn-sm btn-ghost btn-ignore" data-idx="${i}">Ignore</button>
+          </div>
+        </div>
+      `).join('');
+
+      resultsList.querySelectorAll('.btn-apply').forEach(btn => {
+        btn.addEventListener('click', () => applyOne(+btn.dataset.idx));
+      });
+      resultsList.querySelectorAll('.btn-ignore').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.correction-card');
+          card.style.opacity = '0.4';
+          card.querySelector('.btn-apply').disabled = true;
+        });
+      });
+    }
+
+    function applyOne(idx) {
+      const c = currentCorrections[idx];
+      if (!c) return;
+      // Simple replace – for production use precise offsets
+      textInput.value = textInput.value.replace(c.original, c.suggestion);
+      updateStats();
+      currentCorrections.splice(idx, 1);
+      renderCorrections(currentCorrections);
+      showToast('Tuzatish qo‘llandi', 'success');
+    }
+
+    document.getElementById('btnApplyAll').addEventListener('click', () => {
+      let text = textInput.value;
+      // Apply from end to start to preserve positions if using offsets
+      [...currentCorrections].reverse().forEach(c => {
+        text = text.replace(c.original, c.suggestion);
+      });
+      textInput.value = text;
+      currentCorrections = [];
+      renderCorrections([]);
+      updateStats();
+      showToast('Barcha tuzatishlar qo‘llandi', 'success');
+    });
+
+    function escapeHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+  </script>
+</body>
+</html>

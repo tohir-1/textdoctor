@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TextDoctor — AI-powered multilingual writing assistant. Uzbek (Latin & Cyrillic), English, Russian." />
+  <title>TextDoctor — Write Better. Write Correctly.</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/responsive.css" /><text y='.9em' font-size='90'></text></svg>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="public-nav" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🩺</span>
+        <span>TextDoctor</span>
+      </a>
+            <div class="nav-links">
+        <a href="#features">Imkoniyatlar</a>
+        <a href="#how">Qanday ishlaydi</a>
+        <a href="app/checker.html">Tekshiruv</a>
+        <a href="app/translator.html">Tarjima</a>
+        <a href="#faq">Savollar</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-selector">
+          <button class="lang-btn" id="langBtn" aria-label="Language">
+            <span id="langLabel">UZ</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <button class="lang-option" data-lang="uz">Oʻzbek</button>
+            <button class="lang-option" data-lang="en">English</button>
+            <button class="lang-option" data-lang="ru">Русский</button>
+          </div>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <a href="app/checker.html" class="btn btn-primary btn-sm">Matnni tekshirish</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge" data-i18n="hero.badge">AI yordamida matnni mukammallashtiring</div>
+      <h1 data-i18n="hero.title">To‘g‘ri yozing. <span>Mukammal matn</span> yarating.</h1>
+      <p class="hero-sub" data-i18n="hero.subtitle">
+        O‘zbek (Lotin va Kirill), Ingliz va Rus tillarida imlo, grammatika, punktuatsiya va uslubni tekshiring.
+      </p>
+      <div class="hero-ctas">
+        <a href="app/checker.html" class="btn btn-primary btn-lg" data-i18n="hero.cta_check">Matnimni tekshirish</a>
+        <a href="app/checker.html" class="btn btn-secondary btn-lg" data-i18n="hero.cta_try">TextDoctor ni sinab ko‘rish</a>
+      </div>
+      <div class="hero-langs">
+        <span class="lang-chip">🇺🇿 Oʻzbek Lotin</span>
+        <span class="lang-chip">🇺🇿 Ўзбек Кирилл</span>
+        <span class="lang-chip">🇬🇧 English</span>
+        <span class="lang-chip">🇷🇺 Русский</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Demo -->
+  <section class="demo-section">
+    <div class="container">
+      <div class="demo-card">
+        <div class="demo-toolbar">
+          <div class="demo-toolbar-left">
+            <span class="demo-dot red"></span>
+            <span class="demo-dot yellow"></span>
+            <span class="demo-dot green"></span>
+          </div>
+          <span class="text-muted" style="font-size:0.8125rem">TextDoctor Editor</span>
+        </div>
+        <div class="demo-body">
+          <div class="demo-input">
+            <div class="demo-label" data-i18n="demo.original">Asl matn</div>
+            <div class="demo-text">
+              Men <span class="error-mark" title="Imlo xatosi">bugun</span> maktabga <span class="grammar-mark" title="Grammatika">borib</span> keldim. O‘qituvchi yangi darsni tushuntirdi va bizga vazifa berdi.
+            </div>
+          </div>
+          <div class="demo-output">
+            <div class="demo-label" data-i18n="demo.corrected">Tuzatilgan matn</div>
+            <div class="demo-text">
+              Men <span class="corrected">bugun</span> maktabga <span class="corrected">bordim</span>. O‘qituvchi yangi darsni tushuntirdi va bizga vazifa berdi.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="features.title">Kuchli imkoniyatlar</h2>
+        <p data-i18n="features.subtitle">Har kuni yozish vazifalaringiz uchun to‘liq vositalar to‘plami</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">✏️</div>
+          <h3 data-i18n="features.spell">Imlo tekshiruvi</h3>
+          <p data-i18n="features.spell_desc">O‘zbek Lotin va Kirill, Ingliz va Rus tillarida aniq imlo xatolarini aniqlash.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3 data-i18n="features.grammar">Grammatika</h3>
+          <p data-i18n="features.grammar_desc">Gap tuzilishi, kelishik, fe’l shakllari va uslubiy xatolarni tuzatish.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3 data-i18n="features.rewrite">AI qayta yozish</h3>
+          <p data-i18n="features.rewrite_desc">Matnni aniqroq, professionalroq yoki soddaroq qilib qayta yozing.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3 data-i18n="features.translate">Tarjima</h3>
+          <p data-i18n="features.translate_desc">O‘zbek ↔ Ingliz ↔ Rus tillari o‘rtasida sifatli tarjima.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3 data-i18n="features.summarize">Qisqartirish</h3>
+          <p data-i18n="features.summarize_desc">Uzoq matnlarni qisqa, batafsil yoki nuqtali xulosaga aylantiring.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📄</div>
+          <h3 data-i18n="features.docs">Hujjatlar</h3>
+          <p data-i18n="features.docs_desc">TXT, PDF va DOCX fayllardan matnni chiqarib tekshiring.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how" style="background: var(--surface)">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="how.title">Qanday ishlaydi</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3 data-i18n="how.step1">Matnni yozing yoki yuklang</h3>
+          <p data-i18n="how.step1_desc">Matnni joylashtiring yoki TXT, PDF, DOCX fayl yuklang.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3 data-i18n="how.step2">AI tahlil qiladi</h3>
+          <p data-i18n="how.step2_desc">Imlo, grammatika, punktuatsiya va uslub tekshiriladi.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3 data-i18n="how.step3">Tuzatishlarni qo‘llang</h3>
+          <p data-i18n="how.step3_desc">Takliflarni ko‘rib chiqing va keraklilarini qo‘llang.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3 data-i18n="how.step4">Natijani saqlang</h3>
+          <p data-i18n="how.step4_desc">Tuzatilgan matnni nusxalang yoki yuklab oling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / After -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Before & After</h2>
+        <p>Real misollar — O‘zbek Lotin</p>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-box before">
+          <h4>❌ Asl matn</h4>
+          <p class="compare-text">Men bugun maktabga borib keldim va oqituvchi darsni tushuntirdi. Bizga uyga vazifa berildi lekin men unutdim.</p>
+        </div>
+        <div class="compare-box after">
+          <h4>✅ Tuzatilgan</h4>
+          <p class="compare-text">Men bugun maktabga bordim va o‘qituvchi darsni tushuntirdi. Bizga uyga vazifa berildi, lekin men unutdim.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2 data-i18n="cta.title">Yozishni yaxshilashga tayyormisiz?</h2>
+        <p data-i18n="cta.subtitle">Bepul ro‘yxatdan o‘ting va hoziroq matningizni tekshiring.</p>
+        <a href="app/checker.html" class="btn btn-primary btn-lg" data-i18n="cta.button">Boshlash</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="background: var(--surface)">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="faq.title">Ko‘p so‘raladigan savollar</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" data-i18n="faq.q1">TextDoctor qaysi tillarni qo‘llab-quvvatlaydi?</button>
+          <div class="faq-a" data-i18n="faq.a1">O‘zbek (Lotin va Kirill), Ingliz va Rus tillari. Interfeys ham shu tillarda ishlaydi.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" data-i18n="faq.q2">AI qanday ishlaydi?</button>
+          <div class="faq-a" data-i18n="faq.a2">Matn server tomonida xavfsiz ishlanadi. Maxfiylik siyosatida batafsil yozilgan.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" data-i18n="faq.q3">Bepulmi?</button>
+          <div class="faq-a" data-i18n="faq.a3">Asosiy imkoniyatlar bepul limitlar bilan mavjud. Kelajakda premium rejalari qo‘shilishi mumkin.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" data-i18n="faq.q4">Hujjatlar xavfsizmi?</button>
+          <div class="faq-a" data-i18n="faq.a4">Fayllar shaxsiy saqlashda saqlanadi, RLS himoyasi ishlatiladi va vaqtincha fayllar o‘chiriladi.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon">🩺</span>
+            <span>TextDoctor</span>
+          </a>
+          <p data-i18n="footer.tagline">Matningizni mukammallashtiring.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.product">Mahsulot</h4>
+          <a href="#features" data-i18n="nav.features">Imkoniyatlar</a>
+          <a href="app/checker.html">Checker</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.company">Kompaniya</h4>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.legal">Huquqiy</h4>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TextDoctor. <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module" src="js/core/app.js"></script>
+  <script type="module">
+    import { initTheme, toggleTheme, getTheme } from 'js/core/theme.js';
+    import { initI18n, setLang, getLang, applyTranslations } from 'js/core/i18n.js';
+
+    initTheme();
+    initI18n().then(() => {
+      document.getElementById('langLabel').textContent = getLang().toUpperCase();
+    });
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      toggleTheme();
+    });
+
+    // Language selector
+    const langBtn = document.getElementById('langBtn');
+    const langDropdown = document.getElementById('langDropdown');
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langDropdown.classList.toggle('open');
+    });
+    document.querySelectorAll('.lang-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        setLang(lang);
+        document.getElementById('langLabel').textContent = lang.toUpperCase();
+        langDropdown.classList.remove('open');
+      });
+    });
+    document.addEventListener('click', () => langDropdown.classList.remove('open'));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>

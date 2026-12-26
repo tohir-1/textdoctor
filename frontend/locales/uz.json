@@ -1,0 +1,117 @@
+{
+  "nav": {
+    "features": "Imkoniyatlar",
+    "how": "Qanday ishlaydi",
+    "pricing": "Narxlar",
+    "faq": "Savollar",
+    "login": "Kirish",
+    "register": "Ro‘yxatdan o‘tish",
+    "dashboard": "Boshqaruv paneli",
+    "logout": "Chiqish"
+  },
+  "hero": {
+    "badge": "AI yordamida matnni mukammallashtiring",
+    "title": "To‘g‘ri yozing. Mukammal matn yarating.",
+    "subtitle": "O‘zbek (Lotin va Kirill), Ingliz va Rus tillarida imlo, grammatika, punktuatsiya va uslubni tekshiring. AI yordamida qayta yozing, tarjima qiling va qisqartiring.",
+    "cta_check": "Matnimni tekshirish",
+    "cta_try": "TextDoctor ni sinab ko‘rish",
+    "cta_features": "Imkoniyatlarni ko‘rish"
+  },
+  "demo": {
+    "original": "Asl matn",
+    "corrected": "Tuzatilgan matn"
+  },
+  "features": {
+    "title": "Kuchli imkoniyatlar",
+    "subtitle": "Har kuni yozish vazifalaringiz uchun to‘liq vositalar to‘plami",
+    "spell": "Imlo tekshiruvi",
+    "spell_desc": "O‘zbek Lotin va Kirill, Ingliz va Rus tillarida aniq imlo xatolarini aniqlash.",
+    "grammar": "Grammatika",
+    "grammar_desc": "Gap tuzilishi, kelishik, fe’l shakllari va uslubiy xatolarni tuzatish.",
+    "rewrite": "AI qayta yozish",
+    "rewrite_desc": "Matnni aniqroq, professionalroq yoki soddaroq qilib qayta yozing.",
+    "translate": "Tarjima",
+    "translate_desc": "O‘zbek ↔ Ingliz ↔ Rus tillari o‘rtasida sifatli tarjima.",
+    "summarize": "Qisqartirish",
+    "summarize_desc": "Uzoq matnlarni qisqa, batafsil yoki nuqtali xulosaga aylantiring.",
+    "docs": "Hujjatlar",
+    "docs_desc": "TXT, PDF va DOCX fayllardan matnni chiqarib tekshiring."
+  },
+  "how": {
+    "title": "Qanday ishlaydi",
+    "step1": "Matnni yozing yoki yuklang",
+    "step1_desc": "Matnni joylashtiring yoki TXT, PDF, DOCX fayl yuklang.",
+    "step2": "AI tahlil qiladi",
+    "step2_desc": "Imlo, grammatika, punktuatsiya va uslub tekshiriladi.",
+    "step3": "Tuzatishlarni qo‘llang",
+    "step3_desc": "Takliflarni ko‘rib chiqing va keraklilarini qo‘llang.",
+    "step4": "Natijani saqlang",
+    "step4_desc": "Tuzatilgan matnni nusxalang yoki yuklab oling."
+  },
+  "cta": {
+    "title": "Yozishni yaxshilashga tayyormisiz?",
+    "subtitle": "Bepul ro‘yxatdan o‘ting va hoziroq matningizni tekshiring.",
+    "button": "Boshlash"
+  },
+  "faq": {
+    "title": "Ko‘p so‘raladigan savollar",
+    "q1": "TextDoctor qaysi tillarni qo‘llab-quvvatlaydi?",
+    "a1": "O‘zbek (Lotin va Kirill), Ingliz va Rus tillari. Interfeys ham shu tillarda ishlaydi.",
+    "q2": "AI qanday ishlaydi?",
+    "a2": "Matn server tomonida xavfsiz ishlanadi. Maxfiylik siyosatida batafsil yozilgan.",
+    "q3": "Bepulmi?",
+    "a3": "Asosiy imkoniyatlar bepul limitlar bilan mavjud. Kelajakda premium rejalari qo‘shilishi mumkin.",
+    "q4": "Hujjatlar xavfsizmi?",
+    "a4": "Fayllar shaxsiy saqlashda saqlanadi, RLS himoyasi ishlatiladi va vaqtincha fayllar o‘chiriladi."
+  },
+  "footer": {
+    "tagline": "Matningizni mukammallashtiring.",
+    "product": "Mahsulot",
+    "company": "Kompaniya",
+    "legal": "Huquqiy",
+    "rights": "Barcha huquqlar himoyalangan."
+  },
+  "common": {
+    "loading": "Yuklanmoqda...",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O‘chirish",
+    "edit": "Tahrirlash",
+    "copy": "Nusxa olish",
+    "download": "Yuklab olish",
+    "upload": "Yuklash",
+    "clear": "Tozalash",
+    "apply": "Qo‘llash",
+    "ignore": "E’tiborsiz qoldirish",
+    "undo": "Bekor qilish",
+    "redo": "Qaytarish",
+    "search": "Qidirish",
+    "settings": "Sozlamalar",
+    "profile": "Profil",
+    "logout": "Chiqish",
+    "words": "so‘z",
+    "characters": "belgi",
+    "sentences": "gap",
+    "paragraphs": "paragraf"
+  },
+  "auth": {
+    "login": "Kirish",
+    "register": "Ro‘yxatdan o‘tish",
+    "email": "Elektron pochta",
+    "password": "Parol",
+    "confirm_password": "Parolni tasdiqlang",
+    "full_name": "To‘liq ism",
+    "forgot": "Parolni unutdingizmi?",
+    "no_account": "Hisobingiz yo‘qmi?",
+    "have_account": "Allaqachon hisobingiz bormi?",
+    "terms": "Foydalanish shartlarini qabul qilaman"
+  },
+  "dashboard": {
+    "welcome": "Xush kelibsiz, {{name}}!",
+    "quick_check": "Tezkor tekshiruv",
+    "total_words": "Tekshirilgan so‘zlar",
+    "total_corrections": "Tuzatishlar",
+    "recent": "So‘nggi faoliyat",
+    "empty": "Hali hech narsa yo‘q. Birinchi matningizni tekshiring!"
+  }
+}
